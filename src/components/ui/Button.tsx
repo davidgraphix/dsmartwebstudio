@@ -10,21 +10,21 @@ type Size = "sm" | "md" | "lg";
 
 const BASE =
   "group/btn relative inline-flex items-center justify-center gap-2 rounded-xl font-semibold " +
-  "transition-[transform,background-color,color,box-shadow,border-color] duration-200 ease-out " +
-  "will-change-transform active:translate-y-px disabled:pointer-events-none disabled:opacity-55";
+  "transition-[background-color,color,border-color] duration-200 ease-out " +
+  "active:translate-y-px disabled:pointer-events-none disabled:opacity-55";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-navy text-white shadow-[0_10px_28px_-12px_rgba(2,22,127,0.75)] hover:bg-navy-600 hover:shadow-[0_16px_36px_-12px_rgba(2,22,127,0.85)] hover:-translate-y-0.5",
+    "bg-navy text-white hover:bg-navy-600",
   gold:
-    "bg-gold text-ink shadow-[0_10px_28px_-12px_rgba(255,208,20,0.8)] hover:bg-gold-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgba(255,208,20,0.9)]",
+    "bg-gold text-ink hover:bg-gold-300",
   ghost: "text-navy hover:bg-navy/6",
   outline:
-    "border border-navy/20 text-navy bg-white/60 hover:border-navy/45 hover:bg-white hover:-translate-y-0.5",
+    "border border-navy/35 text-navy bg-white hover:border-navy hover:bg-navy-50",
   "outline-light":
-    "border border-white/25 text-white hover:border-gold/70 hover:text-gold hover:-translate-y-0.5",
+    "border border-white/25 text-white hover:border-gold/70 hover:text-gold",
   whatsapp:
-    "bg-[#1FA855] text-white hover:bg-[#25c264] hover:-translate-y-0.5 shadow-[0_10px_28px_-14px_rgba(31,168,85,0.9)]",
+    "bg-[#15803d] text-white hover:bg-[#166534]",
 };
 
 const SIZES: Record<Size, string> = {

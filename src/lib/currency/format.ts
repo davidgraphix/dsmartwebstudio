@@ -1,44 +1,24 @@
-import { BASE_CURRENCY, CURRENCIES, type CurrencyCode } from "./config";
+import { CURRENCIES, type CurrencyCode } from "./config";
 
-/** Rounds up to the currency's rounding step so prices never look precise. */
-export function convertFromNGN(
-  amountNGN: number,
-  currency: CurrencyCode,
-  rates: Partial<Record<CurrencyCode, number>>,
-): number {
-  if (currency === BASE_CURRENCY) return amountNGN;
-  const rate = rates[currency];
-  if (!rate || !Number.isFinite(rate) || rate <= 0) return amountNGN;
-  const raw = amountNGN * rate;
-  const step = CURRENCIES[currency].roundTo;
-  return Math.max(step, Math.round(raw / step) * step);
-}
+type Amounts = Record<CurrencyCode, number>;
+
+const NUMBER = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 export function formatAmount(amount: number, currency: CurrencyCode): string {
-  const meta = CURRENCIES[currency];
-  const formatted = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: meta.maximumFractionDigits,
-    minimumFractionDigits: 0,
-  }).format(amount);
-  return `${meta.symbol}${formatted}`;
+  return `${CURRENCIES[currency].symbol}${NUMBER.format(amount)}`;
 }
 
-export function formatFromNGN(
-  amountNGN: number,
-  currency: CurrencyCode,
-  rates: Partial<Record<CurrencyCode, number>>,
-): string {
-  return formatAmount(convertFromNGN(amountNGN, currency, rates), currency);
+/** "$1,500 / £1,200" — both published prices side by side. */
+export function formatPair(amounts: Amounts): string {
+  return `${formatAmount(amounts.USD, "USD")} / ${formatAmount(amounts.GBP, "GBP")}`;
 }
 
-/** "₦100,000 – ₦250,000" / "₦1,000,000+" */
-export function formatRangeFromNGN(
-  minNGN: number,
-  maxNGN: number | null,
+/** "$1,500 – $2,500", "$10,000+", or "Not sure yet" when no range is set. */
+export function formatBudget(
+  band: { min: Amounts | null; max: Amounts | null },
   currency: CurrencyCode,
-  rates: Partial<Record<CurrencyCode, number>>,
 ): string {
-  const min = formatFromNGN(minNGN, currency, rates);
-  if (maxNGN === null) return `${min}+`;
-  return `${min} – ${formatFromNGN(maxNGN, currency, rates)}`;
+  if (!band.min) return "Not sure yet";
+  const min = formatAmount(band.min[currency], currency);
+  return band.max ? `${min} – ${formatAmount(band.max[currency], currency)}` : `${min}+`;
 }

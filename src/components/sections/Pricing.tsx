@@ -4,18 +4,18 @@ import { useEffect, useRef } from "react";
 import { Container, Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
-import { PriceSkeleton } from "@/components/ui/Skeleton";
 import { CurrencySelector } from "@/components/pricing/CurrencySelector";
-import { PRICING_INCLUDED, PRICING_TIERS } from "@/data/pricing";
+import { PRICING_EXCLUDED, PRICING_INCLUDED, PRICING_TIERS } from "@/data/pricing";
+import { formatAmount } from "@/lib/currency/format";
 import { useCurrency } from "@/providers/CurrencyProvider";
 import { useQuote } from "@/providers/QuoteProvider";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export function Pricing() {
-  const { format, currency, isBase, ready } = useCurrency();
+  const { currency } = useCurrency();
+  const other = currency === "USD" ? "GBP" : "USD";
   const { openQuote } = useQuote();
   const seen = useRef(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -41,183 +41,123 @@ export function Pricing() {
   }, [currency]);
 
   return (
-    <Section tone="mist" id="pricing" aria-labelledby="pricing-title">
+    <Section id="pricing" aria-labelledby="pricing-title">
       <Container>
         <div ref={sectionRef}>
           <SectionHeading
             id="pricing-title"
-            eyebrow="Investment"
-            title="Clear pricing. No surprises."
-            intro="Every project is quoted properly, but here is where things realistically start."
-            action={<CurrencySelector />}
+            title="Clear starting prices"
+            intro="These are starting points, not fixed quotations. Your final price depends on scope and is confirmed in writing before work begins."
+            action={<CurrencySelector id="pricing-currency" />}
           />
         </div>
 
-        <RevealGroup className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
           {PRICING_TIERS.map((tier) => (
-            <RevealItem key={tier.id}>
-              <article
-                className={cn(
-                  "relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 transition-all duration-300 sm:p-8",
-                  tier.featured
-                    ? "border-navy bg-navy text-white shadow-[0_34px_80px_-36px_rgba(2,22,127,0.85)] lg:-translate-y-3"
-                    : "border-line bg-white hover:-translate-y-1 hover:border-navy/25 hover:shadow-[0_24px_60px_-34px_rgba(2,22,127,0.4)]",
-                )}
-              >
+            <li
+              key={tier.id}
+              className={cn(
+                "flex flex-col rounded-xl border p-6 sm:p-8",
+                tier.featured ? "border-navy ring-1 ring-navy" : "border-ink/15",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-xl font-bold tracking-[-0.02em] text-ink">{tier.name}</h3>
                 {tier.featured ? (
-                  <>
-                    <span
-                      className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-gold/15 blur-3xl"
-                      aria-hidden="true"
-                    />
-                    <span className="absolute top-6 right-6 rounded-full bg-gold px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-ink uppercase">
-                      Most chosen
-                    </span>
-                  </>
+                  <span className="rounded-md bg-gold px-2.5 py-1 text-[12px] font-bold text-ink">
+                    Recommended
+                  </span>
                 ) : null}
-
-                <div className="relative">
-                  <h3
-                    className={cn(
-                      "font-display text-[13px] font-bold tracking-[0.14em] uppercase",
-                      tier.featured ? "text-gold" : "text-navy",
-                    )}
-                  >
-                    {tier.name}
-                  </h3>
-                  <p
-                    className={cn(
-                      "mt-2 text-[14.5px]",
-                      tier.featured ? "text-white/65" : "text-ink/55",
-                    )}
-                  >
-                    {tier.tagline}
-                  </p>
-
-                  <div className="mt-7 min-h-[76px]">
-                    {tier.basePriceNGN === null ? (
-                      <p
-                        className={cn(
-                          "font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl",
-                          tier.featured ? "text-white" : "text-ink",
-                        )}
-                      >
-                        {tier.priceLabel}
-                      </p>
-                    ) : !ready ? (
-                      <PriceSkeleton />
-                    ) : (
-                      <>
-                        <p
-                          className={cn(
-                            "text-[11px] font-bold tracking-[0.16em] uppercase",
-                            tier.featured ? "text-white/45" : "text-ink/40",
-                          )}
-                        >
-                          Starting from
-                        </p>
-                        <p
-                          className={cn(
-                            "mt-1 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl",
-                            tier.featured ? "text-white" : "text-ink",
-                          )}
-                        >
-                          {format(tier.basePriceNGN)}
-                        </p>
-                        {!isBase ? (
-                          <p
-                            className={cn(
-                              "mt-1 text-[11.5px]",
-                              tier.featured ? "text-white/45" : "text-ink/40",
-                            )}
-                          >
-                            Approximate conversion from ₦
-                            {tier.basePriceNGN.toLocaleString("en-US")}
-                          </p>
-                        ) : null}
-                      </>
-                    )}
-                  </div>
-
-                  <p
-                    className={cn(
-                      "mt-4 border-t pt-5 text-[14px] leading-relaxed",
-                      tier.featured ? "border-white/12 text-white/70" : "border-line text-ink/60",
-                    )}
-                  >
-                    {tier.description}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <Icon
-                          name="check"
-                          size={14}
-                          className={cn("mt-0.5 shrink-0", tier.featured ? "text-gold" : "text-navy")}
-                        />
-                        <span
-                          className={cn(
-                            "text-[13.5px]",
-                            tier.featured ? "text-white/75" : "text-ink/65",
-                          )}
-                        >
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="relative mt-auto pt-8">
-                  <p
-                    className={cn(
-                      "mb-4 text-[12px]",
-                      tier.featured ? "text-white/45" : "text-ink/40",
-                    )}
-                  >
-                    {tier.timeline}
-                  </p>
-                  <Button
-                    variant={tier.featured ? "gold" : "primary"}
-                    size="lg"
-                    fullWidth
-                    arrow
-                    onClick={() =>
-                      openQuote({ service: tier.quoteService, source: `pricing-${tier.id}` })
-                    }
-                  >
-                    {tier.ctaLabel}
-                  </Button>
-                </div>
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-
-        <Reveal className="mt-10" delay={0.05}>
-          <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-            <p className="text-[11px] font-bold tracking-[0.18em] text-ink/40 uppercase">
-              Included with every project
-            </p>
-            <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-              {PRICING_INCLUDED.map((item) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <Icon name="check" size={14} className="shrink-0 text-navy" />
-                  <span className="text-[13.5px] text-ink/65">{item}</span>
-                </li>
-              ))}
-            </ul>
-            {!isBase ? (
-              <p className="mt-6 flex items-start gap-2 border-t border-line pt-5 text-[12.5px] text-ink/45">
-                <Icon name="globe" size={14} className="mt-0.5 shrink-0 text-navy/60" />
-                Prices are set in Nigerian naira. Amounts shown in {currency} are an approximate
-                conversion and are confirmed in your quote.
+              </div>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink/75 lg:min-h-12">
+                {tier.description}
               </p>
-            ) : null}
+
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
+                <span className="text-[14px] text-ink/75">From</span>
+                <span className="font-display text-4xl font-bold tracking-[-0.03em] text-ink tabular-nums">
+                  {formatAmount(tier.from[currency], currency)}
+                </span>
+                <span className="text-base text-ink/70 tabular-nums">
+                  / {formatAmount(tier.from[other], other)}
+                </span>
+              </p>
+              <p className="mt-2 text-[14px] text-ink/70">{tier.timeline}</p>
+
+              <ul className="mt-6 mb-8 space-y-2.5 border-t border-line pt-6">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 text-[15px] text-ink/80">
+                    <Icon name="check" size={16} className="mt-1 shrink-0 text-navy" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                variant={tier.featured ? "primary" : "outline"}
+                size="lg"
+                fullWidth
+                className="mt-auto"
+                onClick={() => openQuote({ service: tier.quoteService, source: `pricing-${tier.id}` })}
+              >
+                {tier.ctaLabel}
+              </Button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 flex flex-col gap-6 rounded-xl bg-navy p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h3 className="text-xl font-bold tracking-[-0.02em]">Custom projects</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/80">
+              E-commerce stores, SaaS platforms and custom web applications are quoted after a
+              consultation, once we understand what the system has to do.
+            </p>
           </div>
-        </Reveal>
+          <Button
+            variant="gold"
+            size="lg"
+            arrow
+            className="shrink-0"
+            onClick={() => openQuote({ source: "pricing-custom" })}
+          >
+            Request a Custom Quote
+          </Button>
+        </div>
+
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+          <ScopeList title="Included in every project" icon="check" items={PRICING_INCLUDED} />
+          <ScopeList
+            title="Not included unless your quotation says so"
+            icon="minus"
+            items={PRICING_EXCLUDED}
+          />
+        </div>
       </Container>
     </Section>
+  );
+}
+
+function ScopeList({
+  title,
+  icon,
+  items,
+}: {
+  title: string;
+  icon: "check" | "minus";
+  items: string[];
+}) {
+  return (
+    <div>
+      <h3 className="text-base font-bold tracking-[-0.01em] text-ink">{title}</h3>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-[15px] text-ink/75">
+            <Icon name={icon} size={16} className="mt-1 shrink-0 text-ink/60" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

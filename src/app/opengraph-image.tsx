@@ -2,11 +2,11 @@ import { ImageResponse } from "next/og";
 import { SITE } from "@/data/site";
 
 export const runtime = "nodejs";
-export const alt = `${SITE.name} — digital products that help businesses grow`;
+export const alt = `${SITE.name} — websites, stores and web applications`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Social share card, generated at request time from brand tokens. */
+/** Social share card, generated at build time from brand tokens. */
 export default async function OpengraphImage() {
   return new ImageResponse(
     (
@@ -17,7 +17,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #04061A 0%, #02167F 100%)",
+          background: "#04061A",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ color: "#fff", fontSize: 26, fontWeight: 700 }}>DSmart Web Studio</span>
             <span style={{ color: "rgba(255,255,255,0.55)", fontSize: 16, letterSpacing: 4 }}>
-              WEB · SOFTWARE · SEO
+              WEB DESIGN & DEVELOPMENT
             </span>
           </div>
         </div>
@@ -58,11 +58,10 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            We build <span style={{ color: "#FFD014" }}>digital products</span> that help businesses
-            grow.
+            We build digital experiences that move businesses forward.
           </span>
           <span style={{ color: "rgba(255,255,255,0.62)", fontSize: 26, marginTop: 24 }}>
-            Websites · Web apps · Mobile apps · Dashboards · SEO
+            Websites, e-commerce and custom web applications
           </span>
         </div>
 

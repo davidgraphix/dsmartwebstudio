@@ -19,9 +19,8 @@ export function Faq() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-20">
           <SectionHeading
             id="faq-title"
-            eyebrow="Questions"
-            title="Before you ask."
-            intro="The things clients want to know before starting a project."
+            title="Frequently asked questions"
+            intro="If yours is not here, ask us. We are happy to answer before you commit to anything."
           />
 
           <RevealGroup className="divide-y divide-line border-y border-line" stagger={0.05}>
@@ -69,7 +68,7 @@ export function Faq() {
                         transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pr-10 pb-6 text-[14.5px] leading-relaxed text-ink/60">
+                        <p className="pr-10 pb-6 text-[15px] leading-relaxed text-ink/75">
                           {faq.a}
                         </p>
                       </motion.div>

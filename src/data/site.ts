@@ -7,25 +7,26 @@ export const SITE = {
   name: "DSmart Web Studio",
   shortName: "DSmart",
   legalName: "DSmart Web Studio",
-  tagline: "Digital products designed to help businesses grow.",
+  tagline: "Websites, stores and web applications for ambitious businesses.",
   description:
-    "DSmart Web Studio designs and builds websites, web applications, mobile apps, admin dashboards and custom software engineered for performance, search visibility and sales.",
-  // The custom domain does not resolve yet, so the live Vercel URL is the
-  // production origin for canonical links, the sitemap and Open Graph tags.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://dsmartwebstudio.vercel.app").replace(
-    /\/$/,
-    "",
-  ),
-  locale: "en_NG",
+    "DSmart Web Studio is a remote web design and development agency building business websites, e-commerce stores and custom web applications for businesses in the US, UK and worldwide.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dsmartwebstudio.xyz").replace(/\/$/, ""),
+  locale: "en_US",
+  alternateLocale: ["en_GB"],
   email: "dsmartwebstudio@gmail.com",
-  founded: "2023",
-  areaServed: ["Nigeria", "United Kingdom", "United States", "Canada", "Worldwide"],
+  /** ISO codes for the markets served. The studio works remotely in all of them. */
+  areaServed: [
+    { code: "US", name: "United States" },
+    { code: "GB", name: "United Kingdom" },
+    { code: "CA", name: "Canada" },
+    { code: "AU", name: "Australia" },
+  ],
 } as const;
 
-/** Local display format vs. E.164 used for click-to-chat links. */
+/** International display format vs. E.164 used for click-to-chat links. */
 export const WHATSAPP_NUMBERS = [
-  { label: "0816 049 9031", e164: "2348160499031" },
-  { label: "0903 517 7568", e164: "2349035177568" },
+  { label: "+234 816 049 9031", e164: "2348160499031" },
+  { label: "+234 903 517 7568", e164: "2349035177568" },
 ] as const;
 
 export const PRIMARY_WHATSAPP = WHATSAPP_NUMBERS[0];
@@ -40,23 +41,29 @@ export const SOCIAL_LINKS = [
   },
 ] as const;
 
-export type NavItem = { label: string; href: string };
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Home-page section that highlights this item while it is in view. */
+  section?: string;
+};
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "About", href: "/#about" },
+  { label: "Services", href: "/services", section: "services" },
+  { label: "Work", href: "/work", section: "work" },
+  { label: "Process", href: "/#process", section: "process" },
+  { label: "Pricing", href: "/#pricing", section: "pricing" },
+  { label: "About", href: "/#about", section: "about" },
 ];
 
 export const FOOTER_NAV: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
-  { label: "Projects", href: "/#work" },
+  { label: "Services", href: "/services" },
+  { label: "Our work", href: "/work" },
+  { label: "Process", href: "/#process" },
   { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const LEGAL_NAV: NavItem[] = [

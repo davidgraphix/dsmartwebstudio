@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { NAV_ITEMS, SOCIAL_LINKS, SITE, WHATSAPP_NUMBERS } from "@/data/site";
@@ -17,19 +17,32 @@ import { Logo } from "./Logo";
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   const { openQuote } = useQuote();
   const reduce = useReducedMotion();
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const { overflow } = document.body.style;
+    const trigger = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+
+      // Keep focus inside the menu while it covers the page.
+      const nodes = panelRef.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!nodes?.length) return;
+      const edge = event.shiftKey ? nodes[0] : nodes[nodes.length - 1];
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? nodes[nodes.length - 1] : nodes[0]).focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = overflow;
       document.removeEventListener("keydown", onKeyDown);
+      trigger?.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -39,28 +52,22 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       : {
           initial: { opacity: 0, y: 24 },
           animate: { opacity: 1, y: 0 },
-          transition: { delay: 0.08 + index * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+          transition: { delay: index * 0.03, duration: 0.3, ease: [0.16, 1, 0.3, 1] as const },
         };
 
   return (
     <motion.div
+      ref={panelRef}
       id="mobile-menu"
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
       className="fixed inset-0 z-100 flex flex-col bg-ink lg:hidden"
-      initial={reduce ? { opacity: 0 } : { clipPath: "circle(0% at calc(100% - 36px) 40px)", opacity: 1 }}
-      animate={
-        reduce ? { opacity: 1 } : { clipPath: "circle(150% at calc(100% - 36px) 40px)", opacity: 1 }
-      }
-      exit={reduce ? { opacity: 0 } : { clipPath: "circle(0% at calc(100% - 36px) 40px)", opacity: 1 }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-navy/60 blur-[100px]"
-        aria-hidden="true"
-      />
 
       <div className="relative flex h-16 shrink-0 items-center justify-between px-5 sm:h-20 sm:px-8">
         <Logo tone="light" href="/" />
@@ -69,7 +76,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           aria-label="Close menu"
           autoFocus
-          className="grid h-10 w-10 place-items-center rounded-xl border border-white/20 text-white transition-colors hover:border-gold hover:text-gold"
+          className="grid h-11 w-11 place-items-center rounded-xl border border-white/20 text-white transition-colors hover:border-gold hover:text-gold"
         >
           <Icon name="close" size={20} />
         </button>
@@ -84,10 +91,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
                 onClick={onClose}
                 className="group flex items-baseline gap-4 py-4 transition-colors"
               >
-                <span className="font-mono text-[11px] text-gold/70">
-                  0{index + 1}
-                </span>
-                <span className="font-display text-3xl font-extrabold tracking-[-0.03em] text-white uppercase transition-colors group-hover:text-gold sm:text-4xl">
+                <span className="font-display text-2xl font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-gold sm:text-4xl">
                   {item.label}
                 </span>
                 <Icon
@@ -113,12 +117,12 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
           >
             Start a Project
           </Button>
-          <WhatsAppButton source="mobile-menu" size="lg" fullWidth />
+          <WhatsAppButton source="mobile-menu" variant="outline-light" size="lg" fullWidth />
         </motion.div>
 
         <motion.div className="mt-9 space-y-5" {...itemMotion(NAV_ITEMS.length + 1)}>
           <div>
-            <p className="text-[10px] font-bold tracking-[0.2em] text-white/35 uppercase">Email</p>
+            <p className="text-[13px] text-white/65">Email</p>
             <a
               href={`mailto:${SITE.email}`}
               className="mt-1 block text-sm font-medium text-white/85 hover:text-gold"
@@ -127,7 +131,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
             </a>
           </div>
           <div>
-            <p className="text-[10px] font-bold tracking-[0.2em] text-white/35 uppercase">WhatsApp</p>
+            <p className="text-[13px] text-white/65">WhatsApp</p>
             <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
               {WHATSAPP_NUMBERS.map((number) => (
                 <a
@@ -149,7 +153,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={social.name}
+                aria-label={`${SITE.name} on ${social.name}`}
                 className="grid h-11 w-11 place-items-center rounded-xl border border-white/12 text-white/60 transition-colors hover:border-gold hover:text-gold"
               >
                 <Icon

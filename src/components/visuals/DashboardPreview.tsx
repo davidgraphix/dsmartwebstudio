@@ -20,17 +20,17 @@ const NAV: { label: string; icon: IconName; active?: boolean }[] = [
 ];
 
 const STATS = [
-  { label: "Revenue", value: "₦4.82M", delta: "+12.4%", trend: [14, 18, 16, 24, 22, 30, 34] },
+  { label: "Revenue", value: "$48.2k", delta: "+12.4%", trend: [14, 18, 16, 24, 22, 30, 34] },
   { label: "Orders", value: "1,284", delta: "+8.1%", trend: [10, 14, 12, 18, 22, 20, 28] },
   { label: "Customers", value: "3,942", delta: "+5.6%", trend: [8, 12, 15, 14, 20, 24, 26] },
   { label: "Conversion", value: "4.7%", delta: "+1.2%", trend: [6, 9, 8, 13, 12, 16, 19] },
 ];
 
 const ORDERS = [
-  { id: "#DS-2481", customer: "Adeola Stores", amount: "₦248,000", status: "Paid" },
-  { id: "#DS-2480", customer: "Northgate Ltd", amount: "₦92,500", status: "Processing" },
-  { id: "#DS-2479", customer: "Bright Interiors", amount: "₦415,000", status: "Paid" },
-  { id: "#DS-2478", customer: "Kola Logistics", amount: "₦67,200", status: "Pending" },
+  { id: "#DS-2481", customer: "Harbour Stores", amount: "$2,480", status: "Paid" },
+  { id: "#DS-2480", customer: "Northgate Ltd", amount: "$925", status: "Processing" },
+  { id: "#DS-2479", customer: "Bright Interiors", amount: "$4,150", status: "Paid" },
+  { id: "#DS-2478", customer: "Kestrel Logistics", amount: "$672", status: "Pending" },
 ];
 
 const STATUS_TONE: Record<string, string> = {

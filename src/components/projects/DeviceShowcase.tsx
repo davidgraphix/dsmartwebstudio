@@ -127,12 +127,9 @@ function LivePreviewBadge({
       )}
     >
       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-        {live ? (
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70" />
-        ) : null}
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
       </span>
-      {live ? "Live preview" : "Project preview"}
+      {live ? "Recording" : "Preview"}
     </span>
   );
 }
@@ -298,7 +295,7 @@ function ViewToggle({
 
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label="Choose preview device"
       className="mx-auto flex w-fit gap-1 rounded-full border border-line bg-mist p-1"
     >
@@ -308,11 +305,10 @@ function ViewToggle({
           <button
             key={option.id}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onChange(option.id)}
             className={cn(
-              "relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors duration-200",
+              "relative inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-colors duration-200",
               isActive ? "text-white" : "text-ink/50",
             )}
           >

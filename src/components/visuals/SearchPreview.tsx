@@ -17,7 +17,7 @@ export function SearchResultCard({ className }: { className?: string }) {
     >
       <div className="mb-4 flex items-center gap-2 rounded-full border border-line bg-mist px-3.5 py-2">
         <Icon name="search" size={13} className="shrink-0 text-ink/35" />
-        <span className="truncate text-[12px] text-ink/55">web development company near me</span>
+        <span className="truncate text-[12px] text-ink/55">commercial cleaning company</span>
       </div>
 
       <div className="space-y-1.5">
@@ -51,7 +51,7 @@ export function SearchResultCard({ className }: { className?: string }) {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
-        {["Organization schema", "FAQ rich result", "Sitemap", "Canonical"].map((chip) => (
+        {["Organization schema", "Breadcrumbs", "Sitemap", "Canonical"].map((chip) => (
           <span
             key={chip}
             className="inline-flex items-center gap-1 rounded-md bg-navy/6 px-2 py-1 text-[10px] font-medium text-navy/70"
@@ -105,14 +105,10 @@ export function SearchConsolePanel({ className }: { className?: string }) {
 
       <div className="relative h-28 px-2 pt-3 pb-2 sm:h-32">
         <AreaChart stroke="#4285F4" fill="rgba(66,133,244,0.16)" />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold to-transparent animate-[scan_3.4s_ease-in-out_infinite]"
-          aria-hidden="true"
-        />
       </div>
 
       <div className="flex items-center gap-2 border-t border-white/8 px-4 py-2.5">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
+        <span className="h-1.5 w-1.5 rounded-full bg-gold" />
         <span className="text-[10px] text-white/50">Sitemap submitted · Indexing requested</span>
       </div>
     </div>

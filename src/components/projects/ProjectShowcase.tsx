@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/data/projects";
-import { projectNumber } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Badge";
@@ -21,11 +20,14 @@ import { useMotionAllowed, useProjectStage } from "./stage";
 export function ProjectShowcase({
   project,
   index,
+  headingLevel: Heading = "h3",
   className,
 }: {
   project: Project;
   /** Drives the left/right alternation. */
   index: number;
+  /** Keeps the outline correct on pages without a section heading above. */
+  headingLevel?: "h2" | "h3";
   className?: string;
 }) {
   const { ref, near, active } = useProjectStage();
@@ -66,25 +68,15 @@ export function ProjectShowcase({
         {/* Copy ------------------------------------------------------------ */}
         <div className={cn("lg:col-span-5", mirrored && "lg:order-2")}>
           <motion.div {...copyMotion} transition={step(0)}>
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-[13px] font-medium text-navy/45">
-                {projectNumber(project)}
-              </span>
-              <span className="h-px w-8 bg-line" aria-hidden="true" />
-              <span className="text-[10.5px] font-bold tracking-[0.16em] text-navy/70 uppercase">
-                {project.discipline}
-              </span>
-            </div>
+            <p className="text-[14px] text-ink/70">{project.discipline}</p>
 
-            <h3 className="mt-5 font-display text-[clamp(1.9rem,1.1rem+2.4vw,3.1rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-ink uppercase">
-              {project.name}
-            </h3>
+            <Heading className="display-3 mt-2 text-ink">{project.name}</Heading>
 
             <p className="mt-2.5 font-display text-[15px] font-semibold text-navy sm:text-base">
               {project.title}
             </p>
 
-            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-ink/60 sm:text-[15.5px]">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink/80">
               {project.summary}
             </p>
           </motion.div>
@@ -95,10 +87,10 @@ export function ProjectShowcase({
               transition={step(0.08)}
               className="mt-7 grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
             >
-              {project.features.slice(0, 6).map((feature) => (
+              {project.features.slice(0, 4).map((feature) => (
                 <li key={feature} className="flex items-start gap-2">
                   <Icon name="check" size={13} className="mt-[5px] shrink-0 text-navy" />
-                  <span className="text-[13px] leading-snug text-ink/60">{feature}</span>
+                  <span className="text-[14px] leading-snug text-ink/75">{feature}</span>
                 </li>
               ))}
             </motion.ul>
@@ -121,26 +113,10 @@ export function ProjectShowcase({
             transition={step(0.2)}
             className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"
           >
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/cta inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.08em] text-navy uppercase transition-colors hover:text-navy-600"
-              >
-                View live project
-                <Icon
-                  name="arrow-up-right"
-                  size={16}
-                  className="transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                />
-              </a>
-            ) : null}
-
             {project.caseStudy ? (
               <Link
                 href={`/work/${project.slug}`}
-                className="group/cta inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.08em] text-ink/45 uppercase transition-colors hover:text-navy"
+                className="group/cta inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-ink/75 transition-colors hover:text-navy"
               >
                 View case study
                 <Icon
@@ -149,6 +125,22 @@ export function ProjectShowcase({
                   className="transition-transform duration-300 group-hover/cta:translate-x-1"
                 />
               </Link>
+            ) : null}
+
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/cta inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-navy transition-colors hover:text-navy-600"
+              >
+                Visit live site
+                <Icon
+                  name="arrow-up-right"
+                  size={16}
+                  className="transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                />
+              </a>
             ) : null}
           </motion.div>
         </div>

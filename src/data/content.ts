@@ -1,59 +1,65 @@
+import { formatPair } from "@/lib/currency/format";
+import { PRICING_TIERS } from "./pricing";
+
 /** Editorial content blocks used across the marketing sections. */
 
-export const TRUST_POINTS = [
-  { title: "Responsive on every screen", detail: "320px to 4K, tested." , icon: "devices" },
-  { title: "SEO-ready from day one", detail: "Structured, indexable, fast.", icon: "search" },
-  { title: "Fast & optimized", detail: "Performance budgets, not guesses.", icon: "bolt" },
-  { title: "Custom admin dashboards", detail: "You manage your own business.", icon: "dashboard" },
-  { title: "Google Search Console setup", detail: "Indexing configured properly.", icon: "google" },
-  { title: "Conversion-focused UX", detail: "Every page has a next step.", icon: "target" },
+/** What the studio does on every build. No client logos, no invented metrics. */
+export const CAPABILITIES = [
+  {
+    title: "Design and engineering together",
+    detail: "The people who design your site also build it, so nothing is lost in a handover.",
+    icon: "pen",
+  },
+  {
+    title: "Built with modern tools",
+    detail: "Next.js, React and TypeScript, chosen for speed and long-term maintainability.",
+    icon: "code",
+  },
+  {
+    title: "Ready for search",
+    detail: "Metadata, structured data and sitemaps are part of the build, not an extra.",
+    icon: "search",
+  },
+  {
+    title: "Made for every screen",
+    detail: "Designed and tested for phones first, then tablets and desktops.",
+    icon: "devices",
+  },
 ] as const;
 
 export const POSITIONING_ROWS = [
-  { basic: "Looks good", better: "Looks good and converts" },
+  { basic: "Looks good", better: "Looks good and leads somewhere" },
   { basic: "Online presence", better: "Search visibility" },
   { basic: "Static pages", better: "Business functionality" },
   { basic: "No data", better: "Analytics and insight" },
-  { basic: "No management", better: "Admin dashboard" },
-  { basic: "Build and forget", better: "Continuous optimization" },
+  { basic: "Changes need a developer", better: "Your team can manage it" },
+  { basic: "Build and forget", better: "Continuous improvement" },
 ] as const;
 
 export const DIFFERENTIATORS = [
   {
-    number: "01",
-    title: "Design",
-    body: "We create interfaces people understand and enjoy using.",
-    icon: "pen",
+    title: "You know the scope before we start",
+    body: "Deliverables, timeline and payment schedule are confirmed in writing before any work begins.",
   },
   {
-    number: "02",
-    title: "Development",
-    body: "We build fast, scalable and maintainable digital products.",
-    icon: "code",
+    title: "Set up for remote work",
+    body: "Everything runs online, with clear written updates, so a different time zone does not slow you down.",
   },
   {
-    number: "03",
-    title: "SEO",
-    body: "We optimize for search engines and set up Google Search Console.",
-    icon: "search",
+    title: "Custom-built, not templated",
+    body: "Your site is designed and coded for your business. No page builders, no recycled themes.",
   },
   {
-    number: "04",
-    title: "Conversion",
-    body: "We structure pages around what gets visitors to take action.",
-    icon: "target",
+    title: "You own the result",
+    body: "On full payment, the final deliverables are yours.",
   },
   {
-    number: "05",
-    title: "Management",
-    body: "We build admin dashboards so you can run your digital operations.",
-    icon: "dashboard",
+    title: "Straight answers",
+    body: "If something is not worth paying for, we say so. We do not promise rankings or results nobody can guarantee.",
   },
   {
-    number: "06",
-    title: "Growth",
-    body: "The goal isn’t launching a website. The goal is helping the business grow.",
-    icon: "growth",
+    title: "Support after launch",
+    body: "Every project includes a support window, with ongoing maintenance available when you need it.",
   },
 ] as const;
 
@@ -88,107 +94,80 @@ export const DASHBOARD_CAPABILITIES = [
 
 export const PROCESS_STEPS = [
   {
-    number: "01",
     title: "Discover",
-    body: "Understand your business, goals, audience and requirements.",
+    body: "You tell us about the business, the audience and the goal. We ask the awkward questions early.",
+    outcome: "A shared understanding of the problem",
   },
   {
-    number: "02",
-    title: "Strategy",
-    body: "Define the structure, features, technology and user journey.",
+    title: "Scope",
+    body: "We define pages, features and technology, then confirm the price and timeline in writing.",
+    outcome: "A fixed scope and quotation",
   },
   {
-    number: "03",
     title: "Design",
-    body: "Create the visual system and the user experience.",
+    body: "We design the interface and user journey. You review it before development starts.",
+    outcome: "An approved design",
   },
   {
-    number: "04",
-    title: "Build",
-    body: "Develop the website, application or software.",
+    title: "Build and test",
+    body: "We develop the site, then check it for responsiveness, speed, accessibility and function.",
+    outcome: "A working site to review",
   },
   {
-    number: "05",
-    title: "Test",
-    body: "Test responsiveness, performance, accessibility and functionality.",
-  },
-  {
-    number: "06",
-    title: "Launch",
-    body: "Deploy and configure the product.",
-  },
-  {
-    number: "07",
-    title: "Grow",
-    body: "SEO, optimization, analytics and ongoing improvements.",
+    title: "Launch and support",
+    body: "We deploy, set up search and analytics, and stay on hand once the site is live.",
+    outcome: "A live site, with someone behind it",
   },
 ] as const;
 
 export const ABOUT_POINTS = [
   {
-    label: "Who we are",
-    body: "A digital development studio building websites, applications and business software.",
-  },
-  {
     label: "What we build",
-    body: "Digital products: business websites, e-commerce, web and mobile apps, dashboards and custom systems.",
+    body: "Business websites, e-commerce stores, dashboards and custom web applications.",
   },
   {
-    label: "How we think",
-    body: "Design, engineering, SEO and conversion are one decision, not four separate stages.",
+    label: "Who we work with",
+    body: "Businesses, entrepreneurs and startups in the US, the UK, Canada, Australia and beyond.",
   },
   {
-    label: "Why businesses choose us",
-    body: "We take responsibility for what happens after launch, not just the handover.",
+    label: "How we work",
+    body: "Fully remote, by email and WhatsApp, with progress you can see at every stage.",
   },
 ] as const;
 
-export const CAPABILITY_MARQUEE = [
-  "Business Websites",
-  "E-commerce",
-  "Web Applications",
-  "Mobile Apps",
-  "Custom Software",
-  "Admin Dashboards",
-  "Technical SEO",
-  "UI/UX Design",
-  "Performance Optimization",
-  "Business Automation",
-  "Google Search Console",
-  "Analytics",
-] as const;
-
-/** Real, checkable capability statements — no invented metrics. */
-export const STUDIO_FACTS = [
-  { value: "8", label: "Service lines", detail: "Design through to growth" },
-  { value: "100%", label: "Custom builds", detail: "No templates, no page builders" },
-  { value: "24h", label: "Typical first response", detail: "On quote requests" },
-  { value: "Post-launch", label: "Support included", detail: "Every project" },
-] as const;
+const startingPrices = PRICING_TIERS.map((tier) => `${tier.name} from ${formatPair(tier.from)}`);
 
 export const FAQS = [
   {
     q: "How much does a website cost?",
-    a: "A starter business website begins from ₦150,000 and a full business website from ₦250,000. Web applications, dashboards and custom software are quoted after a short discovery conversation, because the price follows the scope.",
+    a: `Our website packages start at ${formatPair(PRICING_TIERS[0].from)}: ${startingPrices.join(", ")}. These are starting prices rather than fixed quotations. E-commerce stores, SaaS platforms and custom applications are quoted after a short consultation, because the price follows the scope.`,
+  },
+  {
+    q: "Do you work with clients in the US and UK?",
+    a: "Yes. The US and UK are our main markets, and we also work with businesses in Canada, Australia and elsewhere. We are a remote agency, so we do not have offices in those countries. Everything from the first conversation to launch happens online.",
+  },
+  {
+    q: "How do we work together across time zones?",
+    a: "Scope, feedback and approvals are kept in writing, so progress does not depend on us being online at the same moment. You can reach us by email or WhatsApp throughout the project.",
   },
   {
     q: "How long does a project take?",
-    a: "A starter website is typically 1–2 weeks. A business website is usually 2–4 weeks. Applications and custom software depend on scope and are scheduled during the strategy stage.",
+    a: "A Starter website typically takes 1–2 weeks and a Business website 2–4 weeks, assuming content and feedback arrive on time. Larger projects are scheduled during scoping, before you commit.",
+  },
+  {
+    q: "What is not included in the starting price?",
+    a: "Domain and hosting fees, third-party licences, copywriting, photography and ongoing maintenance are not included unless your quotation says so. We list exclusions in writing so there are no surprises.",
   },
   {
     q: "Do you handle SEO as well?",
-    a: "Yes. Technical SEO, metadata, structured data, sitemaps, canonical URLs and Google Search Console setup are built into the development process rather than added afterwards. We build and optimize sites to improve search visibility; no one can guarantee rankings.",
+    a: "Yes. Technical SEO, metadata, structured data and sitemaps are built into every website. We also offer SEO optimization for existing sites. No one can guarantee rankings, and we will not claim to.",
   },
   {
     q: "Will I be able to update the website myself?",
-    a: "Yes, when the project includes an admin dashboard. We build management interfaces so you can update products, orders, content and other business data without a developer.",
-  },
-  {
-    q: "Do you work with businesses outside Nigeria?",
-    a: "Yes. We work with businesses, startups and organizations internationally, and pricing can be discussed in your local currency.",
+    a: "Yes, when content management is part of the scope. We can build an admin area so your team can update products, orders, pages and other content without a developer.",
   },
   {
     q: "What do you need from me to start?",
-    a: "A clear description of your business, what you want the product to do, any content or branding you already have, and your target timeline. We handle the rest of the planning with you.",
+    a: "A short description of your business, what the project should achieve, any content or branding you already have, and your target timeline. We handle the planning from there.",
   },
 ] as const;

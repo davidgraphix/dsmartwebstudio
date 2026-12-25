@@ -5,13 +5,13 @@ import { Container, Section } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
-import { QuoteButton } from "@/components/ui/QuoteButton";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { CaseStudyPreview } from "@/components/projects/CaseStudyPreview";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, creativeWorkSchema, jsonLd } from "@/lib/seo";
-import { ORDERED_PROJECTS, getProject, projectNumber } from "@/data/projects";
-import { SITE } from "@/data/site";
+import { creativeWorkSchema, jsonLd, pageMetadata } from "@/lib/seo";
+import { ORDERED_PROJECTS, getProject } from "@/data/projects";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -29,17 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
 
-  return {
-    title: `${project.name} — ${project.title} Case Study`,
+  return pageMetadata({
+    title: `${project.name} Website Case Study`,
     description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: {
-      type: "article",
-      title: `${project.name} — ${SITE.name}`,
-      description: project.summary,
-      url: `${SITE.url}/work/${project.slug}`,
-    },
-  };
+    path: `/work/${project.slug}`,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps) {
@@ -55,76 +50,29 @@ export default async function ProjectPage({ params }: PageProps) {
     { title: "Responsive experience", body: project.responsiveNotes },
   ].filter((section): section is { title: string; body: string } => Boolean(section.body));
 
-  const others = ORDERED_PROJECTS.filter(
-    (item) => item.slug !== project.slug && item.caseStudy,
-  ).slice(0, 2);
+  // The next two projects in portfolio order, wrapping round at the end.
+  const studies = ORDERED_PROJECTS.filter((item) => item.caseStudy);
+  const position = studies.findIndex((item) => item.slug === project.slug);
+  const others = [1, 2].map((offset) => studies[(position + offset) % studies.length]);
 
   return (
     <>
-      <JsonLd
-        data={jsonLd(
-          creativeWorkSchema(project),
-          breadcrumbSchema([
-            { name: "Home", url: `${SITE.url}/` },
-            { name: "Work", url: `${SITE.url}/work` },
-            { name: project.name, url: `${SITE.url}/work/${project.slug}` },
-          ]),
-        )}
-      />
-
-      {/* Hero */}
-      <Section tone="dark" spacing="none" className="pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_25%_0%,#02167F_0%,transparent_60%)]"
-          aria-hidden="true"
-        />
-        <Container>
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-[12.5px] text-white/45">
-              <li>
-                <Link href="/" className="transition-colors hover:text-gold">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/work" className="transition-colors hover:text-gold">
-                  Work
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white/75">{project.name}</li>
-            </ol>
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[13px] text-white/35">{projectNumber(project)}</span>
-            <span className="rounded-full bg-gold px-3 py-1.5 text-[10.5px] font-bold tracking-[0.12em] text-ink uppercase">
-              {project.discipline}
-            </span>
-            {project.industry ? (
-              <span className="text-[13px] text-white/55">{project.industry}</span>
-            ) : null}
-          </div>
-
-          <h1 className="display-2 mt-6 text-white uppercase">{project.name}</h1>
-          <p className="mt-3 font-display text-lg font-semibold text-gold sm:text-xl">
-            {project.title}
-          </p>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/65 sm:text-lg">
-            {project.summary}
-          </p>
-
-          {project.liveUrl ? (
-            <div className="mt-9">
-              <ButtonLink href={project.liveUrl} external variant="gold" size="lg" icon="globe">
-                Visit live website
-              </ButtonLink>
-            </div>
-          ) : null}
-        </Container>
-      </Section>
+      <JsonLd data={jsonLd(creativeWorkSchema(project))} />
+      <PageHeader
+        crumbs={[
+          { name: "Work", path: "/work" },
+          { name: project.name, path: `/work/${project.slug}` },
+        ]}
+        meta={project.discipline}
+        title={project.name}
+        intro={project.summary}
+      >
+        {project.liveUrl ? (
+          <ButtonLink href={project.liveUrl} external variant="gold" size="lg" icon="globe">
+            Visit live website
+          </ButtonLink>
+        ) : null}
+      </PageHeader>
 
       {/* Preview */}
       <Section tone="light" spacing="sm">
@@ -140,10 +88,10 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className="space-y-12">
               {sections.map((section) => (
                 <Reveal key={section.title}>
-                  <h2 className="font-display text-[13px] font-bold tracking-[0.16em] text-navy uppercase">
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                     {section.title}
                   </h2>
-                  <p className="mt-4 text-[15.5px] leading-relaxed whitespace-pre-line text-ink/70">
+                  <p className="mt-4 text-base leading-relaxed whitespace-pre-line text-ink/80">
                     {section.body}
                   </p>
                 </Reveal>
@@ -151,17 +99,17 @@ export default async function ProjectPage({ params }: PageProps) {
 
               {project.features.length > 0 ? (
                 <Reveal>
-                  <h2 className="font-display text-[13px] font-bold tracking-[0.16em] text-navy uppercase">
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                     Key features
                   </h2>
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                     {project.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2.5 rounded-xl border border-line bg-mist p-3.5"
+                        className="flex items-start gap-2.5"
                       >
                         <Icon name="check" size={14} className="mt-0.5 shrink-0 text-navy" />
-                        <span className="text-[14px] text-ink/70">{feature}</span>
+                        <span className="text-[15px] text-ink/80">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -170,7 +118,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
               {project.results && project.results.length > 0 ? (
                 <Reveal>
-                  <h2 className="font-display text-[13px] font-bold tracking-[0.16em] text-navy uppercase">
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                     Results
                   </h2>
                   <dl className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -195,36 +143,46 @@ export default async function ProjectPage({ params }: PageProps) {
               <div className="rounded-2xl border border-line bg-mist p-6 sm:p-7">
                 <dl className="space-y-5">
                   <div>
-                    <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                    <dt className="text-[13px] text-ink/70">
                       Project
                     </dt>
-                    <dd className="mt-1.5 text-[14.5px] font-semibold text-ink">{project.name}</dd>
+                    <dd className="mt-1.5 text-[15px] font-medium text-ink">{project.name}</dd>
                   </div>
                   {project.client ? (
                     <div>
-                      <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                      <dt className="text-[13px] text-ink/70">
                         Client
                       </dt>
-                      <dd className="mt-1.5 text-[14.5px] text-ink/70">{project.client}</dd>
+                      <dd className="mt-1.5 text-[15px] font-medium text-ink">{project.client}</dd>
                     </div>
                   ) : null}
                   {project.industry ? (
                     <div>
-                      <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                      <dt className="text-[13px] text-ink/70">
                         Industry
                       </dt>
-                      <dd className="mt-1.5 text-[14.5px] text-ink/70">{project.industry}</dd>
+                      <dd className="mt-1.5 text-[15px] font-medium text-ink">{project.industry}</dd>
                     </div>
                   ) : null}
                   <div>
-                    <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                    <dt className="text-[13px] text-ink/70">
                       Category
                     </dt>
-                    <dd className="mt-1.5 text-[14.5px] text-ink/70">{project.discipline}</dd>
+                    <dd className="mt-1.5 text-[15px] font-medium text-ink">{project.discipline}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] text-ink/70">Services delivered</dt>
+                    <dd className="mt-1.5 text-[15px] font-medium text-ink">
+                      <ul className="space-y-1">
+                        {project.services.map((service) => (
+                          <li key={service}>{service}</li>
+                        ))}
+                      </ul>
+                    </dd>
                   </div>
                   {project.technologies.length > 0 ? (
                     <div>
-                      <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                      <dt className="text-[13px] text-ink/70">
                         Technology
                       </dt>
                       <dd className="mt-2.5 flex flex-wrap gap-1.5">
@@ -236,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   ) : null}
                   {project.liveUrl ? (
                     <div>
-                      <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/40 uppercase">
+                      <dt className="text-[13px] text-ink/70">
                         Live website
                       </dt>
                       <dd className="mt-1.5">
@@ -263,7 +221,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {others.length > 0 ? (
         <Section tone="mist" spacing="sm">
           <Container>
-            <h2 className="font-display text-[13px] font-bold tracking-[0.16em] text-ink/45 uppercase">
+            <h2 className="display-3 text-ink">
               More work
             </h2>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -271,10 +229,10 @@ export default async function ProjectPage({ params }: PageProps) {
                 <Link
                   key={item.slug}
                   href={`/work/${item.slug}`}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-navy/25"
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-white p-6 transition-colors hover:border-navy"
                 >
                   <span>
-                    <span className="block text-[11px] font-bold tracking-[0.12em] text-navy uppercase">
+                    <span className="block text-[13px] text-ink/70">
                       {item.discipline}
                     </span>
                     <span className="mt-2 block font-display text-xl font-extrabold text-ink">
@@ -293,28 +251,11 @@ export default async function ProjectPage({ params }: PageProps) {
         </Section>
       ) : null}
 
-      {/* CTA */}
-      <Section tone="navy" spacing="md">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(255,208,20,0.14)_0%,transparent_60%)]"
-          aria-hidden="true"
-        />
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="display-3 text-white uppercase">
-              Have a project <span className="text-gold">like this?</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-white/65">
-              Tell us what you’re building. We’ll scope it, price it and get it live.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <QuoteButton source={`case-study-${project.slug}`} variant="gold" size="lg" arrow>
-                Start Your Project
-              </QuoteButton>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <CtaBand
+        source={`case-study-${project.slug}`}
+        title="Planning something similar?"
+        body="Tell us what you are building. We will scope it, price it and get it live."
+      />
     </>
   );
 }

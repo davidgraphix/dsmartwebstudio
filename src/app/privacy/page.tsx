@@ -1,32 +1,34 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { SITE, WHATSAPP_NUMBERS } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How DSmart Web Studio collects, uses and protects the information you share through this website.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="September 2026"
+      path="/privacy"
+      updated="December 2026"
       intro="This policy explains what information we collect through this website, why we collect it and how it is handled."
     >
       <section>
         <h2>Information we collect</h2>
         <p>
-          We only collect information you choose to send us. When you submit the quote form, that
-          includes your name, business name, email address, phone or WhatsApp number, country, the
-          service you need, your budget range, your timeline and the project description you write.
+          We only collect information you choose to send us. When you submit the enquiry form, that
+          includes your name, email address, country, the service you need, your budget range, your
+          timeline and the project description you write. Company name, website and phone number are
+          optional.
         </p>
         <p>
-          Our server also records the approximate country supplied by your network provider so we
-          can show prices in a suitable currency, and standard request data such as your IP address
-          for spam protection and rate limiting.
+          Our server also reads the approximate country supplied by our hosting network so we can
+          show prices in dollars or pounds first. We do not store it. We process standard request
+          data such as your IP address for spam protection and rate limiting.
         </p>
       </section>
 
@@ -36,7 +38,7 @@ export default function PrivacyPage() {
           <li>To prepare and send you a project quote.</li>
           <li>To reply to your enquiry by email or WhatsApp.</li>
           <li>To protect the contact endpoint from automated abuse.</li>
-          <li>To display pricing in a currency relevant to your location.</li>
+          <li>To show US dollar or British pound prices first, based on your location.</li>
         </ul>
         <p>
           We do not sell your information, and we do not share it with third parties for marketing.
@@ -63,9 +65,8 @@ export default function PrivacyPage() {
       <section>
         <h2>Third-party services</h2>
         <p>
-          Quote submissions are delivered by email through an SMTP provider. If you continue a
-          conversation on WhatsApp, that conversation is governed by WhatsApp&apos;s own privacy
-          terms.
+          Enquiries are delivered by email through an SMTP provider. If you continue a conversation
+          on WhatsApp, that conversation is governed by WhatsApp&apos;s own privacy terms.
         </p>
       </section>
 
@@ -88,9 +89,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>Contact</h2>
-        <p>
-          Questions about this policy can be sent to {SITE.email}.
-        </p>
+        <p>Questions about this policy can be sent to {SITE.email}.</p>
       </section>
     </LegalPage>
   );
