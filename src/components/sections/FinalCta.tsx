@@ -1,88 +1,34 @@
+import Link from "next/link";
 import { Container, Section } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Heading";
-import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { QuoteButton } from "@/components/ui/QuoteButton";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { SITE, WHATSAPP_NUMBERS } from "@/data/site";
+import { ContactDetails } from "@/components/layout/ContactDetails";
 
 export function FinalCta() {
   return (
-    <Section tone="navy" id="contact" spacing="lg" aria-labelledby="contact-title">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(255,208,20,0.14)_0%,transparent_60%)]"
-        aria-hidden="true"
-      />
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-
+    <Section tone="navy" id="contact" aria-labelledby="contact-title">
       <Container>
-        <div className="mx-auto max-w-4xl text-center">
-          <Reveal>
-            <Eyebrow tone="light" className="justify-center">
-              Start here
-            </Eyebrow>
-            <h2 id="contact-title" className="display-2 mt-6 text-white uppercase">
-              Your next digital product <span className="text-gold">starts here.</span>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-20">
+          <div>
+            <h2 id="contact-title" className="display-2 text-white">
+              Tell us what you want to build
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-lg">
-              Tell us what you’re building. We’ll help you turn the idea into a digital product
-              built to perform.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+              Share the goal, a rough budget and your timeline. We will reply by email with next
+              steps, wherever you are based.
             </p>
-          </Reveal>
-
-          <Reveal className="mt-10" delay={0.08}>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
-              <QuoteButton source="final-cta" variant="gold" size="lg" arrow className="sm:min-w-[210px]">
-                Request a Quote
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <QuoteButton source="final-cta" variant="gold" size="lg" arrow>
+                Start a Project
               </QuoteButton>
-              <WhatsAppButton source="final-cta" size="lg" />
-            </div>
-          </Reveal>
-
-          <Reveal className="mt-14" delay={0.12}>
-            <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 sm:grid-cols-2">
-              <a
-                href={`mailto:${SITE.email}`}
-                className="group flex items-center gap-4 bg-navy p-6 text-left transition-colors hover:bg-navy-800"
+              <Link
+                href="/contact"
+                className="py-2 text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:text-gold"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-gold transition-colors group-hover:bg-gold group-hover:text-ink">
-                  <Icon name="mail" size={19} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10.5px] font-bold tracking-[0.16em] text-white/45 uppercase">
-                    Email
-                  </span>
-                  <span className="mt-1 block truncate text-[14.5px] font-semibold text-white">
-                    {SITE.email}
-                  </span>
-                </span>
-              </a>
-
-              <div className="flex items-center gap-4 bg-navy p-6 text-left">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-gold">
-                  <Icon name="whatsapp" size={19} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10.5px] font-bold tracking-[0.16em] text-white/45 uppercase">
-                    WhatsApp
-                  </span>
-                  <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5">
-                    {WHATSAPP_NUMBERS.map((number) => (
-                      <a
-                        key={number.e164}
-                        href={`https://wa.me/${number.e164}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[14.5px] font-semibold text-white transition-colors hover:text-gold"
-                      >
-                        {number.label}
-                      </a>
-                    ))}
-                  </span>
-                </span>
-              </div>
+                Other ways to reach us
+              </Link>
             </div>
-          </Reveal>
+          </div>
+          <ContactDetails />
         </div>
       </Container>
     </Section>

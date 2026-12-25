@@ -42,10 +42,6 @@ export function ProjectShowcaseSkeleton({ tone = "light" }: { tone?: "light" | "
   );
 }
 
-export function PriceSkeleton({ className }: { className?: string }) {
-  return <Skeleton className={cn("h-11 w-40 rounded-lg", className)} />;
-}
-
 export function TextBlockSkeleton({ lines = 3, tone = "light" }: { lines?: number; tone?: "light" | "dark" }) {
   return (
     <div className="space-y-2.5">

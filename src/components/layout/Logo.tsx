@@ -69,7 +69,7 @@ export function Logo({
             alt="DSmart Web Studio"
             width={ART.canvas}
             height={ART.canvas}
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
             sizes="320px"
             className="max-w-none"
             style={{

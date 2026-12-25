@@ -1,115 +1,118 @@
+import type { CurrencyCode } from "@/lib/currency/config";
+import type { QuoteServiceOption } from "./services";
+
 /**
  * Pricing architecture.
  *
- * Base prices are stored in NGN (minor-unit free, plain naira integers) so a
- * single edit here updates every currency shown on the site. Adding, removing
- * or re-ordering a tier requires no component changes.
+ * Each package carries its own USD and GBP starting price. These are set
+ * independently: nothing on the site converts one currency into the other, so
+ * no exchange rate is ever implied. Editing a figure here updates the pricing
+ * section, the FAQ and the structured data.
  */
+
+export type Money = Record<CurrencyCode, number>;
 
 export type PricingTier = {
   id: string;
   name: string;
-  /** Base price in NGN. `null` renders as "Custom Quote". */
-  basePriceNGN: number | null;
-  /** Copy used when there is no fixed price. */
-  priceLabel?: string;
-  tagline: string;
+  /** Starting price per currency. */
+  from: Money;
   description: string;
   features: string[];
   /** Highlighted card. Only one tier should set this. */
   featured?: boolean;
   ctaLabel: string;
-  /** Pre-selects a service in the quote flow. */
-  quoteService: string;
+  /** Pre-selects a service in the enquiry form. */
+  quoteService: QuoteServiceOption;
   timeline: string;
 };
 
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "starter",
-    name: "Starter Website",
-    basePriceNGN: 150000,
-    tagline: "Get online, properly.",
-    description: "A professional website for small businesses and personal brands.",
+    name: "Starter",
+    from: { USD: 750, GBP: 600 },
+    description: "A professional website for a small business or a new venture.",
     features: [
-      "Responsive design on every screen",
-      "Up to 5 pages",
-      "Contact form & WhatsApp integration",
-      "Basic SEO setup",
-      "Mobile optimization",
-      "Deployment & domain configuration",
+      "Professional business website",
+      "Up to five pages",
+      "Responsive design",
+      "Contact form",
+      "Basic on-page SEO",
+      "Deployment",
     ],
-    ctaLabel: "Start with Starter",
+    ctaLabel: "Enquire about Starter",
     quoteService: "Business Website",
-    timeline: "1–2 weeks typical",
+    timeline: "Typically 1–2 weeks",
   },
   {
     id: "business",
-    name: "Business Website",
-    basePriceNGN: 250000,
-    tagline: "Built to convert.",
-    description: "For businesses that need stronger functionality and conversion.",
+    name: "Business",
+    from: { USD: 1500, GBP: 1200 },
+    description: "A more extensive website for companies that rely on it for leads.",
     features: [
+      "Up to ten pages",
       "Custom UI/UX design",
-      "Advanced pages & sections",
-      "Technical SEO implementation",
-      "Google Search Console setup",
-      "Analytics & event tracking",
-      "Contact / lead management system",
-      "Performance optimization",
+      "Enhanced SEO foundations",
+      "Lead generation features",
+      "Analytics integration",
+      "Deployment",
     ],
     featured: true,
-    ctaLabel: "Start with Business",
+    ctaLabel: "Enquire about Business",
     quoteService: "Business Website",
-    timeline: "2–4 weeks typical",
+    timeline: "Typically 2–4 weeks",
   },
   {
-    id: "custom",
-    name: "Custom App / Software",
-    basePriceNGN: null,
-    priceLabel: "Custom Quote",
-    tagline: "Scoped to your workflow.",
-    description: "For products with real business logic behind the interface.",
+    id: "premium",
+    name: "Premium",
+    from: { USD: 2500, GBP: 2000 },
+    description: "An advanced website with functionality built for your business.",
     features: [
-      "Web applications",
-      "Admin dashboards",
-      "Business management systems",
-      "E-commerce platforms",
-      "SaaS products",
-      "Mobile applications",
-      "Custom software integrations",
+      "Advanced website experience",
+      "Custom functionality",
+      "Advanced integrations",
+      "Enhanced conversion optimization",
+      "Performance optimization",
+      "Deployment and handover",
     ],
-    ctaLabel: "Request a Custom Quote",
-    quoteService: "Custom Software",
-    timeline: "Scoped during discovery",
+    ctaLabel: "Enquire about Premium",
+    quoteService: "Business Website",
+    timeline: "Timeline agreed during scoping",
   },
 ];
 
 /** Included with every project, shown under the pricing grid. */
 export const PRICING_INCLUDED = [
-  "Responsive across all devices",
-  "Search-engine ready markup",
-  "Performance optimization",
+  "Responsive on phone, tablet and desktop",
+  "Search-engine-ready markup",
   "Post-launch support window",
-  "Training on how to manage it",
-  "Analytics-ready setup",
+  "Guidance on managing your site",
 ];
 
-/**
- * Budget bands for the quote form, expressed in NGN so they can be converted
- * to the visitor's currency with the same rate table used by pricing.
- */
+/** Costs a client should not assume are covered by a starting price. */
+export const PRICING_EXCLUDED = [
+  "Domain registration and hosting fees",
+  "Third-party licences and subscriptions",
+  "Copywriting, photography and video",
+  "Ongoing maintenance and advertising spend",
+];
+
+/** Budget ranges for the enquiry form, set per currency like the packages. */
 export type BudgetBand = {
   id: string;
-  minNGN: number;
-  maxNGN: number | null;
+  min: Money | null;
+  /** `null` means open-ended. */
+  max: Money | null;
 };
 
 export const BUDGET_BANDS: BudgetBand[] = [
-  { id: "band-1", minNGN: 100000, maxNGN: 250000 },
-  { id: "band-2", minNGN: 250000, maxNGN: 500000 },
-  { id: "band-3", minNGN: 500000, maxNGN: 1000000 },
-  { id: "band-4", minNGN: 1000000, maxNGN: null },
+  { id: "band-1", min: { USD: 750, GBP: 600 }, max: { USD: 1500, GBP: 1200 } },
+  { id: "band-2", min: { USD: 1500, GBP: 1200 }, max: { USD: 2500, GBP: 2000 } },
+  { id: "band-3", min: { USD: 2500, GBP: 2000 }, max: { USD: 5000, GBP: 4000 } },
+  { id: "band-4", min: { USD: 5000, GBP: 4000 }, max: { USD: 10000, GBP: 8000 } },
+  { id: "band-5", min: { USD: 10000, GBP: 8000 }, max: null },
+  { id: "unsure", min: null, max: null },
 ];
 
 export const TIMELINE_OPTIONS = [

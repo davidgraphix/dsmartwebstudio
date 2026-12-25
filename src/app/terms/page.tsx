@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms",
   description:
     "The terms that apply to using the DSmart Web Studio website and to projects we take on.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms"
-      updated="September 2026"
+      path="/terms"
+      updated="December 2026"
       intro="These terms cover the use of this website and the general basis on which we take on work."
     >
       <section>
@@ -27,9 +28,11 @@ export default function TermsPage() {
       <section>
         <h2>Quotes and pricing</h2>
         <p>
-          Prices shown are starting points, set in Nigerian naira. Amounts displayed in other
-          currencies are approximate conversions for guidance only and are not a binding quote. The
-          final price for any project is the one confirmed in writing after we understand the scope.
+          Prices shown are starting points in US dollars and British pounds, and are not a binding
+          quote. The two currencies are priced separately rather than converted at an exchange rate.
+          Unless your quotation says otherwise, starting prices do not include domain and hosting
+          fees, third-party licences, copywriting, photography or ongoing maintenance. The final
+          price for any project is the one confirmed in writing after we understand the scope.
         </p>
       </section>
 

@@ -8,7 +8,7 @@
  *
  * Verification notes (checked against the live sites):
  *   - Every project serves `/_next/static`, so Next.js + React are confirmed.
- *   - Tailwind utility classes are present in the served markup of all nine.
+ *   - Tailwind utility classes are present in the served markup of all eight.
  *   - Feature lists come from the sites' own navigation, sitemaps and headings.
  *   - Video dimensions were read from each MP4's `avc1` sample entry.
  *
@@ -56,6 +56,8 @@ export type Project = {
   solution?: string;
   designNotes?: string;
   responsiveNotes?: string;
+  /** What the studio delivered, matching the case-study copy. */
+  services: string[];
   /** Verified from the live site only. */
   features: string[];
   /** Verified from the served markup only. */
@@ -66,7 +68,7 @@ export type Project = {
   media: ProjectMedia;
   /** Set when the project has enough written material for a case-study page. */
   caseStudy?: boolean;
-  /** Gets the largest visual treatment in the showcase. */
+  /** Shown on the home page. The rest live on /work. */
   featured?: boolean;
   client?: string;
   industry?: string;
@@ -83,7 +85,7 @@ export const PROJECTS: Project[] = [
     summary:
       "A full-featured printing e-commerce platform designed to help customers discover printing products, explore services, view pricing and place orders online.",
     description:
-      "PrintPalash sells printing, packaging and branding products to businesses in Lagos, Nigeria. The platform carries a deep product catalogue organised into fifteen categories, each product on its own indexable page, alongside a services section, quote requests, order tracking and a blog.",
+      "PrintPalash sells printing, packaging and branding products to businesses in Lagos, Nigeria. The platform carries a deep product catalogue organized into fifteen categories, each product on its own indexable page, alongside a services section, quote requests, order tracking and a blog.",
     challenge:
       "A printing business has an unusually wide catalogue — paper bags, packaging boxes, banners, apparel, stationery, invitations — and most of it is priced by specification rather than by a single fixed number. The site had to make that range browsable, keep every product findable in search, and give customers a way to request a price without abandoning the visit.",
     solution:
@@ -92,6 +94,7 @@ export const PROJECTS: Project[] = [
       "The interface leads with product imagery and category entry points rather than marketing copy, so a visitor lands on something they can browse immediately. Supporting content — the money-back guarantee, the FAQ and the blog — carries the trust argument without crowding the catalogue.",
     responsiveNotes:
       "The catalogue reflows from a multi-column grid on desktop to a single scrollable column on phones, with the quote and WhatsApp actions kept within thumb reach throughout.",
+    services: ["UI/UX design", "E-commerce development", "Quote and order flows", "Technical SEO"],
     features: [
       "Product catalogue across fifteen printing categories",
       "Individual product pages with their own URLs",
@@ -142,6 +145,7 @@ export const PROJECTS: Project[] = [
       "The interface uses a restrained, neutral surface so product photography carries the page, and supports both a light and a dark theme rather than forcing one.",
     responsiveNotes:
       "The catalogue, cart and account panels are built for a single-column phone layout first, then widen into a multi-column grid on larger screens.",
+    services: ["UI/UX design", "E-commerce development", "Cart and account features"],
     features: [
       "Product catalogue for electronics and appliances",
       "Shopping cart with persistent state",
@@ -184,11 +188,12 @@ export const PROJECTS: Project[] = [
     challenge:
       "Financial research is dense by nature. The platform had to carry indicator data, dated commentary, long analytical pieces and an institutional offer in one place without any of it collapsing into an undifferentiated wall of text.",
     solution:
-      "We separated the platform into distinct reading modes: a market pulse strip for at-a-glance indicators, a briefing panel for what the desk is watching today, a commentary stream organised by theme, and a publications library for long-form research. Institutional programmes sit on their own track with a separate enquiry path.",
+      "We separated the platform into distinct reading modes: a market pulse strip for at-a-glance indicators, a briefing panel for what the desk is watching today, a commentary stream organized by theme, and a publications library for long-form research. Institutional programmes sit on their own track with a separate enquiry path.",
     designNotes:
       "The design is deliberately restrained and editorial — typographic hierarchy carries the weight rather than decoration, which is what a research audience expects and what keeps dense pages readable.",
     responsiveNotes:
       "Indicator tiles wrap into a scannable grid on phones and the article streams reflow to single-column reading widths.",
+    services: ["UI/UX design", "Platform development", "Editorial and content structure"],
     features: [
       "Market pulse indicators: NGX ASI, treasury bills, inflation and FX watch",
       "Daily market briefing panel",
@@ -207,7 +212,7 @@ export const PROJECTS: Project[] = [
     media: {
       desktop: {
         src: "/projects/blackcircle/blackcircle.mp4",
-        poster: "/projects/blackcircle/desktop.webp",
+        poster: "/projects/blackcircle/desktop-poster.webp",
         width: 1280,
         height: 626,
       },
@@ -227,9 +232,9 @@ export const PROJECTS: Project[] = [
     discipline: "Corporate Website / HR Consulting & Academy",
     title: "HR Consulting & Academy Platform",
     summary:
-      "A structured corporate platform combining HR consulting services, professional training, insights, job opportunities and organisational resources.",
+      "A structured corporate platform combining HR consulting services, professional training, insights, job opportunities and organizational resources.",
     description:
-      "Global Ease HR helps startups, SMEs and growing businesses build compliant, scalable and people-centred workplaces. The site runs two businesses side by side — an advisory practice and a training academy — plus an insights desk and a job board.",
+      "Global Ease HR helps startups, SMEs and growing businesses build compliant, scalable and people-centered workplaces. The site runs two businesses side by side — an advisory practice and a training academy — plus an insights desk and a job board.",
     challenge:
       "Two audiences arrive at the same site with different intent. A company director is looking for advisory and outsourcing; an individual professional is looking for certification and coaching. Both had to find their path quickly without the site feeling split in half.",
     solution:
@@ -238,6 +243,7 @@ export const PROJECTS: Project[] = [
       "A calm corporate visual language, heavy on structure and whitespace, so a page carrying four services, four programmes and a blog still reads as orderly.",
     responsiveNotes:
       "Service and programme grids collapse to stacked cards on phones, keeping the consultation call to action reachable at every breakpoint.",
+    services: ["UI/UX design", "Website development", "Content structure for two audiences"],
     features: [
       "HR Advisory & Strategy service track",
       "HR Operations & Outsourcing service track",
@@ -256,16 +262,17 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://globaleasehr.com/",
     industry: "HR consulting and professional training",
     caseStudy: true,
+    featured: true,
     media: {
       desktop: {
         src: "/projects/globalease/globalease.mp4",
-        poster: "/projects/globalease/desktop.webp",
+        poster: "/projects/globalease/desktop-poster.webp",
         width: 1280,
         height: 620,
       },
       mobile: {
         src: "/projects/globalease/globalease-mobile.mp4",
-        poster: "/projects/globalease/mobile.webp",
+        poster: "/projects/globalease/mobile-poster.webp",
         width: 274,
         height: 594,
       },
@@ -290,6 +297,7 @@ export const PROJECTS: Project[] = [
       "Clean, bright and uncluttered, matching what people expect from a cleaning brand, with the quote action given the strongest visual weight on the page.",
     responsiveNotes:
       "Service cards stack on phones and the quote request stays a single tap away throughout the scroll.",
+    services: ["UI/UX design", "Website development", "Quote request flow", "Local SEO"],
     features: [
       "Residential cleaning service pages",
       "Commercial cleaning service pages",
@@ -305,16 +313,17 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://www.risecleaning.ca/",
     industry: "Property and cleaning services",
     caseStudy: true,
+    featured: true,
     media: {
       desktop: {
         src: "/projects/rise-clear/riseclear.mp4",
-        poster: "/projects/rise-clear/desktop.webp",
+        poster: "/projects/rise-clear/desktop-poster.webp",
         width: 1280,
         height: 654,
       },
       mobile: {
         src: "/projects/rise-clear/riseclear-mobile.mp4",
-        poster: "/projects/rise-clear/mobile.webp",
+        poster: "/projects/rise-clear/mobile-poster.webp",
         width: 272,
         height: 596,
       },
@@ -330,7 +339,7 @@ export const PROJECTS: Project[] = [
     summary:
       "A bold editorial and community platform built around modern workplace culture, career clarity and honest conversations about the future of work.",
     description:
-      "Gen Z HR is a culture-forward HR brand writing for young professionals about work as it actually is. The platform is organised around three pillars — career conversations, workplace culture and community building — and runs an article stream plus a community signup.",
+      "Gen Z HR is a culture-forward HR brand writing for young professionals about work as it actually is. The platform is organized around three pillars — career conversations, workplace culture and community building — and runs an article stream plus a community signup.",
     challenge:
       "The audience is a generation that has learned to ignore corporate HR communication. A conventional consultancy layout would have been dismissed on sight.",
     solution:
@@ -339,6 +348,7 @@ export const PROJECTS: Project[] = [
       "Deliberately loud typography and high-contrast composition, tuned to the brand's voice. This project exists in the portfolio partly to show design range against the more conservative corporate work.",
     responsiveNotes:
       "The oversized display type is set fluidly so it scales down without breaking, and the article stream becomes a single reading column on phones.",
+    services: ["UI/UX design", "Website development", "Editorial layout"],
     features: [
       "Career Conversations content pillar",
       "Workplace Culture content pillar",
@@ -385,6 +395,7 @@ export const PROJECTS: Project[] = [
       "A dark, cinematic surface so footage and stills sit on a neutral ground, with typography kept quiet enough to let the imagery lead.",
     responsiveNotes:
       "The film gallery reflows from a wide grid to a full-bleed vertical sequence on phones so footage stays large.",
+    services: ["UI/UX design", "Website development", "Film gallery"],
     features: [
       "Featured film gallery",
       "Wedding films service",
@@ -404,7 +415,7 @@ export const PROJECTS: Project[] = [
     media: {
       desktop: {
         src: "/projects/wonderfilms/wonderfilms.mp4",
-        poster: "/projects/wonderfilms/desktop.webp",
+        poster: "/projects/wonderfilms/desktop-poster.webp",
         width: 1280,
         height: 622,
       },
@@ -435,6 +446,7 @@ export const PROJECTS: Project[] = [
       "Imagery-led with a restrained type system, and a stated values section — creativity, professionalism, excellence, reliability — carrying the credibility argument.",
     responsiveNotes:
       "The works gallery becomes a full-width vertical sequence on phones, with the WhatsApp booking action persistently reachable.",
+    services: ["UI/UX design", "Website development", "WhatsApp booking flow"],
     features: [
       "Photography services",
       "Videography services",
@@ -453,7 +465,7 @@ export const PROJECTS: Project[] = [
     media: {
       desktop: {
         src: "/projects/damzypictures/damzypictures.mp4",
-        poster: "/projects/damzypictures/desktop.webp",
+        poster: "/projects/damzypictures/desktop-poster.webp",
         width: 1280,
         height: 640,
       },
@@ -489,11 +501,6 @@ export function availableFilters(): ("All" | ProjectCategory)[] {
 }
 
 export const FEATURED_PROJECTS = ORDERED_PROJECTS.filter((p) => p.featured);
-
-/** Two-digit index used as the editorial project number, e.g. "04". */
-export function projectNumber(project: Project): string {
-  return String(project.order).padStart(2, "0");
-}
 
 /** Hostname shown in the browser-frame address bar. */
 export function displayUrl(project: Project): string {

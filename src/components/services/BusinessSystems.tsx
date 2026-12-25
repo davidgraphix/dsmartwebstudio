@@ -7,26 +7,14 @@ import { DashboardPreview } from "@/components/visuals/DashboardPreview";
 import { DASHBOARD_CAPABILITIES } from "@/data/content";
 import { QuoteButton } from "@/components/ui/QuoteButton";
 
-export function DashboardSection() {
+export function BusinessSystems() {
   return (
     <Section tone="dark" id="dashboards" aria-labelledby="dashboard-title">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_55%_at_15%_100%,rgba(2,22,127,0.75)_0%,transparent_60%)]"
-        aria-hidden="true"
-      />
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-
       <Container>
         <SectionHeading
           id="dashboard-title"
           tone="light"
-          eyebrow="Business systems"
-          title={
-            <>
-              Your business shouldn’t need a developer{" "}
-              <span className="text-gold">for every update.</span>
-            </>
-          }
+          title="Your team should not need a developer for every update"
           intro="We build custom admin dashboards so your team can run the day-to-day without opening a code editor or waiting on us."
         />
 
@@ -34,9 +22,12 @@ export function DashboardSection() {
           <BrowserFrame url="admin.yourbusiness.com/overview" className="mx-auto max-w-5xl">
             <DashboardPreview />
           </BrowserFrame>
+          <p className="mt-4 text-center text-[13px] text-white/65">
+            Illustrative interface with sample data.
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-16">
+        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <p className="text-[11px] font-bold tracking-[0.2em] text-gold uppercase">
               Manage everything in one place
@@ -73,14 +64,14 @@ export function DashboardSection() {
               </ul>
               <QuoteButton
                 source="dashboard-section"
-                service="Admin Dashboard"
+                service="Custom Web Application"
                 variant="gold"
                 size="lg"
                 arrow
                 fullWidth
                 className="mt-7"
               >
-                Build My Business System
+                Discuss Your System
               </QuoteButton>
             </div>
           </Reveal>

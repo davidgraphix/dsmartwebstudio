@@ -1,25 +1,25 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/data/site";
 import { ORDERED_PROJECTS } from "@/data/projects";
+import { SERVICES } from "@/data/services";
 
+/**
+ * `lastModified` is left out on purpose: the only date available is the build
+ * date, and search engines ignore a sitemap whose dates are not real.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE.url}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE.url}/work`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE.url}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  const paths = [
+    "/",
+    "/services",
+    ...SERVICES.map((service) => `/services/${service.slug}`),
+    "/work",
+    ...ORDERED_PROJECTS.filter((project) => project.caseStudy).map(
+      (project) => `/work/${project.slug}`,
+    ),
+    "/contact",
+    "/privacy",
+    "/terms",
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = ORDERED_PROJECTS.filter(
-    (project) => project.caseStudy,
-  ).map((project) => ({
-    url: `${SITE.url}/work/${project.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  return [...staticRoutes, ...projectRoutes];
+  return paths.map((path) => ({ url: `${SITE.url}${path}` }));
 }

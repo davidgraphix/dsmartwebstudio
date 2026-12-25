@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { FIELD_MESSAGES, quoteSchema, sanitize } from "@/lib/validation";
+import { FIELD_MESSAGES, HONEYPOT_FIELD } from "@/lib/enquiry-fields";
+import { quoteSchema, sanitize, sanitizeMultiline } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import {
   isMailConfigured,
@@ -38,7 +39,7 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
       429,
       {
         ok: false,
-        message: "Too many requests. Please try again shortly, or message us on WhatsApp.",
+        message: "Too many requests. Please try again shortly, or email us directly.",
       },
       { "Retry-After": String(limit.retryAfterSeconds) },
     );
@@ -59,12 +60,11 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
 
   // Honeypot: a filled hidden field means a bot. Answer as though it worked so
   // the crawler learns nothing, and never touch the mail transport.
-  if (
-    typeof payload === "object" &&
-    payload !== null &&
-    typeof (payload as { company_website?: unknown }).company_website === "string" &&
-    (payload as { company_website: string }).company_website.length > 0
-  ) {
+  const trap =
+    typeof payload === "object" && payload !== null
+      ? (payload as Record<string, unknown>)[HONEYPOT_FIELD]
+      : undefined;
+  if (typeof trap === "string" && trap.length > 0) {
     return NextResponse.json({ ok: true, message: "Request received." });
   }
 
@@ -89,12 +89,13 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
     name: sanitize(input.name),
     business: input.business ? sanitize(input.business) : undefined,
     email: sanitize(input.email).toLowerCase(),
-    phone: sanitize(input.phone),
+    phone: input.phone ? sanitize(input.phone) : undefined,
+    website: input.website ? sanitize(input.website) : undefined,
     country: sanitize(input.country),
     service: sanitize(input.service),
     budget: input.budget ? sanitize(input.budget) : undefined,
     timeline: input.timeline ? sanitize(input.timeline) : undefined,
-    details: sanitize(input.details),
+    details: sanitizeMultiline(input.details),
     submittedAt: new Date(),
     meta: { referer: request.headers.get("referer") || undefined, ip },
   };
@@ -112,14 +113,14 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
     ? await sendWhatsAppNotification(quoteNotificationText(data), [
         data.name,
         data.service,
-        data.phone,
+        data.phone ?? data.email,
       ])
     : ({ delivered: false, reason: "not-configured" } as const);
 
   if (!mailResult.sent) {
     if (mailResult.reason === "not-configured") {
       console.error(
-        "[quote] SMTP is not configured — inquiry could not be emailed. Missing:",
+        "[quote] SMTP is not configured — enquiry could not be emailed. Missing:",
         missingMailVars().join(", ") || "(none reported)",
       );
     } else {
@@ -128,7 +129,7 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
 
     // Never lose the lead: log a structured record for recovery.
     console.info(
-      "[quote] Unsent inquiry:",
+      "[quote] Unsent enquiry:",
       JSON.stringify({
         name: data.name,
         email: data.email,
@@ -142,7 +143,7 @@ export async function POST(request: Request): Promise<NextResponse<QuoteResponse
       return fail(502, {
         ok: false,
         message:
-          "We could not send your request automatically. Please continue on WhatsApp and we will pick it up right away.",
+          "We could not send your enquiry automatically. Your answers are still here. Please send them by email or WhatsApp instead.",
       });
     }
   }

@@ -5,7 +5,8 @@ export type QuoteEmailData = {
   name: string;
   business?: string;
   email: string;
-  phone: string;
+  phone?: string;
+  website?: string;
   country: string;
   service: string;
   budget?: string;
@@ -34,7 +35,7 @@ function row(label: string, value?: string): string {
 
 export function quoteEmailSubject(data: QuoteEmailData): string {
   const who = data.business?.trim() || data.name;
-  return `New Project Inquiry — ${data.service} — ${who}`;
+  return `New Project Enquiry — ${data.service} — ${who}`;
 }
 
 export function quoteEmailHtml(data: QuoteEmailData): string {
@@ -45,19 +46,19 @@ export function quoteEmailHtml(data: QuoteEmailData): string {
   });
 
   const details = escapeHtml(data.details).replace(/\n/g, "<br />");
-  const waNumber = data.phone.replace(/[^\d]/g, "");
+  const waNumber = data.phone?.replace(/[^\d]/g, "");
 
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>New Project Inquiry</title>
+<title>New Project Enquiry</title>
 </head>
 <body style="margin:0;padding:0;background:#eef1f8;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(
     data.service,
-  )} inquiry from ${escapeHtml(data.name)} — ${escapeHtml(data.budget || "budget not specified")}</div>
+  )} enquiry from ${escapeHtml(data.name)} — ${escapeHtml(data.budget || "budget not specified")}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f8;padding:28px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 18px 46px rgba(2,22,127,.12);">
@@ -65,7 +66,7 @@ export function quoteEmailHtml(data: QuoteEmailData): string {
         <tr>
           <td style="background:${NAVY};padding:30px 28px;">
             <p style="margin:0 0 10px;font:700 11px/1 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:${GOLD};">DSmart Web Studio</p>
-            <h1 style="margin:0;font:800 26px/1.15 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#ffffff;letter-spacing:-.02em;">New Project Inquiry</h1>
+            <h1 style="margin:0;font:800 26px/1.15 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#ffffff;letter-spacing:-.02em;">New Project Enquiry</h1>
             <p style="margin:10px 0 0;font:400 13px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:rgba(255,255,255,.72);">${escapeHtml(
               timestamp,
             )} (WAT)</p>
@@ -84,9 +85,10 @@ export function quoteEmailHtml(data: QuoteEmailData): string {
           <td style="padding:14px 8px 0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
               ${row("Name", data.name)}
-              ${row("Business", data.business)}
+              ${row("Company", data.business)}
               ${row("Email", data.email)}
               ${row("Phone / WhatsApp", data.phone)}
+              ${row("Website", data.website)}
               ${row("Country", data.country)}
               ${row("Service", data.service)}
               ${row("Budget", data.budget)}
@@ -107,14 +109,18 @@ export function quoteEmailHtml(data: QuoteEmailData): string {
             <a href="mailto:${escapeHtml(
               data.email,
             )}" style="display:inline-block;background:${NAVY};color:#ffffff;text-decoration:none;font:700 14px/1 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:15px 22px;border-radius:10px;margin-right:8px;">Reply by email</a>
-            <a href="https://wa.me/${waNumber}" style="display:inline-block;background:${GOLD};color:${INK};text-decoration:none;font:700 14px/1 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:15px 22px;border-radius:10px;">Message on WhatsApp</a>
+            ${
+              waNumber
+                ? `<a href="https://wa.me/${waNumber}" style="display:inline-block;background:${GOLD};color:${INK};text-decoration:none;font:700 14px/1 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:15px 22px;border-radius:10px;">Message on WhatsApp</a>`
+                : ""
+            }
           </td>
         </tr>
 
         <tr>
           <td style="background:#f5f7fc;padding:18px 28px;border-top:1px solid #e6eaf5;">
             <p style="margin:0;font:400 12px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#6b7392;">
-              Sent from the quote form on ${escapeHtml(SITE.url)}${
+              Sent from the enquiry form on ${escapeHtml(SITE.url)}${
                 data.meta?.referer ? ` · ${escapeHtml(data.meta.referer)}` : ""
               }
             </p>
@@ -130,12 +136,13 @@ export function quoteEmailHtml(data: QuoteEmailData): string {
 
 export function quoteEmailText(data: QuoteEmailData): string {
   return [
-    "NEW PROJECT INQUIRY",
+    "NEW PROJECT ENQUIRY",
     "",
     `Name: ${data.name}`,
-    `Business: ${data.business || "—"}`,
+    `Company: ${data.business || "—"}`,
     `Email: ${data.email}`,
-    `Phone: ${data.phone}`,
+    `Phone: ${data.phone || "—"}`,
+    `Website: ${data.website || "—"}`,
     `Country: ${data.country}`,
     `Service: ${data.service}`,
     `Budget: ${data.budget || "—"}`,
@@ -152,9 +159,9 @@ export function quoteEmailText(data: QuoteEmailData): string {
 /** Short summary suitable for a WhatsApp Cloud API notification body. */
 export function quoteNotificationText(data: QuoteEmailData): string {
   return [
-    `New project inquiry — ${data.service}`,
+    `New project enquiry — ${data.service}`,
     `${data.name}${data.business ? ` (${data.business})` : ""}`,
-    `${data.email} · ${data.phone} · ${data.country}`,
+    [data.email, data.phone, data.country].filter(Boolean).join(" · "),
     data.budget ? `Budget: ${data.budget}` : null,
     data.timeline ? `Timeline: ${data.timeline}` : null,
   ]

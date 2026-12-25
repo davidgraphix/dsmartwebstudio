@@ -17,13 +17,13 @@ export type QuoteSummary = {
   details?: string;
 };
 
-/** Human-readable summary the visitor can send straight into the chat. */
+/** Human-readable summary the visitor can send by chat or email themselves. */
 export function quoteWhatsAppMessage(summary: QuoteSummary): string {
   const lines = [
-    `Hello DSmart Web Studio, I just submitted a project request.`,
+    `Hello DSmart Web Studio, I would like to discuss a project.`,
     ``,
     `Name: ${summary.name}`,
-    summary.business ? `Business: ${summary.business}` : null,
+    summary.business ? `Company: ${summary.business}` : null,
     `Service: ${summary.service}`,
     summary.budget ? `Budget: ${summary.budget}` : null,
     summary.timeline ? `Timeline: ${summary.timeline}` : null,

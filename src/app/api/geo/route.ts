@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
  * Approximate visitor country from edge/proxy headers.
  *
  * No third-party IP lookup and no personal data is stored. If nothing is
- * detected the client keeps its own fallback (locale/timezone, then NGN).
+ * detected the client falls back to the browser locale.
  */
 export async function GET(request: Request): Promise<NextResponse> {
   const headers = request.headers;

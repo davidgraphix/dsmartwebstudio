@@ -1,63 +1,62 @@
 "use client";
 
 import { useCurrency } from "@/providers/CurrencyProvider";
-import { CURRENCY_LIST, type CurrencyCode } from "@/lib/currency/config";
-import { Icon } from "@/components/ui/Icon";
+import { CURRENCY_LIST } from "@/lib/currency/config";
 import { cn } from "@/lib/utils";
 
 /**
- * Manual currency override. Detection is a convenience — this control is the
- * authority, and the choice is remembered on the device.
+ * USD / GBP switch. Location only sets the starting point; this control is
+ * the authority, and the choice is remembered on the device.
  */
 export function CurrencySelector({
   tone = "light",
   className,
-  id = "currency-select",
+  id = "currency",
 }: {
   tone?: "light" | "dark";
   className?: string;
+  /** Unique per page: it names the radio group. */
   id?: string;
 }) {
   const { currency, setCurrency } = useCurrency();
+  const dark = tone === "dark";
 
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
-      <label
-        htmlFor={id}
-        className={cn(
-          "text-[11px] font-bold tracking-[0.14em] uppercase",
-          tone === "dark" ? "text-white/45" : "text-ink/45",
-        )}
-      >
+    <fieldset className={cn("flex items-center gap-3", className)}>
+      <legend className={cn("float-left text-[13px] font-medium", dark ? "text-white/70" : "text-ink/75")}>
         Currency
-      </label>
-      <div className="relative">
-        <select
-          id={id}
-          value={currency}
-          onChange={(event) => setCurrency(event.target.value as CurrencyCode)}
-          className={cn(
-            "h-11 cursor-pointer appearance-none rounded-xl border pr-9 pl-3.5 text-[13.5px] font-semibold transition-colors",
-            tone === "dark"
-              ? "border-white/15 bg-white/[0.06] text-white hover:border-white/30"
-              : "border-line bg-white text-ink hover:border-navy/30",
-          )}
-        >
-          {CURRENCY_LIST.map((item) => (
-            <option key={item.code} value={item.code}>
-              {item.code} · {item.symbol}
-            </option>
-          ))}
-        </select>
-        <Icon
-          name="chevron-down"
-          size={15}
-          className={cn(
-            "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2",
-            tone === "dark" ? "text-white/50" : "text-ink/40",
-          )}
-        />
+      </legend>
+      <div className={cn("flex rounded-lg border p-1", dark ? "border-white/25" : "border-ink/20 bg-white")}>
+        {CURRENCY_LIST.map((item) => {
+          const checked = currency === item.code;
+          return (
+            <label
+              key={item.code}
+              className={cn(
+                "relative cursor-pointer rounded-md px-3.5 py-2 text-[13.5px] font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold-600",
+                checked
+                  ? dark
+                    ? "bg-white text-ink"
+                    : "bg-navy text-white"
+                  : dark
+                    ? "text-white/75 hover:text-white"
+                    : "text-ink/75 hover:text-navy",
+              )}
+            >
+              <input
+                type="radio"
+                name={id}
+                value={item.code}
+                checked={checked}
+                onChange={() => setCurrency(item.code)}
+                aria-label={item.label}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+              {item.symbol} {item.code}
+            </label>
+          );
+        })}
       </div>
-    </div>
+    </fieldset>
   );
 }

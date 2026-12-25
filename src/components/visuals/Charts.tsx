@@ -68,13 +68,12 @@ export function BarChart({
         <div
           key={index}
           className={cn(
-            "flex-1 origin-bottom rounded-t-[3px] animate-[bar-rise_1s_var(--ease-out-expo)_both]",
+            "flex-1 origin-bottom rounded-t-[3px]",
             index === accentIndex ? "bg-gold" : "bg-white/18",
             barClassName,
           )}
           style={{
             height: `${(value / max) * 100}%`,
-            animationDelay: `${index * 55}ms`,
           }}
         />
       ))}
